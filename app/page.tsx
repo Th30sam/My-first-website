@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { GitBranch, Link2, MessageCircle } from "lucide-react"
 import { Spotlight } from "@/components/ui/spotlight"
 import { ContainerTextFlip } from "@/components/ui/container-text-flip"
+import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid"
 
 export default function HomePage() {
   return (
@@ -72,20 +73,115 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative flex w-full justify-center lg:w-1/2">
-          <div className="absolute inset-x-0 top-1/4 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl dark:bg-cyan-500/10" />
-          <div className="relative overflow-hidden rounded-full border border-slate-200/40 ring-2 ring-primary/20 dark:border-white/10">
-            <Image
-              src="/profile.jpg"
-              alt="Profile photo"
-              width={320}
-              height={320}
-              className="rounded-full object-cover"
-              priority
-            />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="relative w-full max-w-[550px] aspect-square mx-auto order-1 lg:order-2"
+        >
+          {/* Subtle glow behind image */}
+          <div className="absolute inset-0 bg-primary/10 rounded-2xl blur-3xl -z-10 scale-95" />
+
+          {/* Online badge */}
+          <div className="absolute top-4 right-4 z-10">
+            <Badge className="bg-background/80 backdrop-blur-sm border border-border/40 flex items-center gap-1.5 px-2 py-1">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              <span className="text-xs font-medium">Online</span>
+            </Badge>
           </div>
-        </div>
+
+          <Image
+            src="/profile.jpeg"
+            alt="Profile Photo"
+            fill
+            priority
+            className="object-cover object-top rounded-2xl shadow-2xl border border-border/40
+                       hover:scale-[1.02] transition-transform duration-500"
+          />
+        </motion.div>
       </motion.section>
+
+      {/* Projects Bento Grid Section */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl font-bold text-slate-950 dark:text-white mb-4">
+            Featured Projects
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            Check out some of my recent work and designs
+          </p>
+        </motion.div>
+
+        <BentoGrid className="max-w-6xl mx-auto">
+          <BentoGridItem
+            header={
+              <div className="relative w-full h-full min-h-[200px] rounded-lg overflow-hidden">
+                <Image
+                  src="/Project1.png"
+                  alt="Project 1"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            }
+            className="md:col-span-1"
+          >
+            <Button asChild className="w-full">
+              <Link href="https://canva.link/1tclxjvsa2kios5" target="_blank" rel="noopener noreferrer">
+                View Project
+              </Link>
+            </Button>
+          </BentoGridItem>
+
+          <BentoGridItem
+            header={
+              <div className="relative w-full h-full min-h-[200px] rounded-lg overflow-hidden">
+                <Image
+                  src="/project2.png"
+                  alt="Project 2"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            }
+            className="md:col-span-1"
+          >
+            <Button asChild className="w-full">
+              <Link href="https://canva.link/h90gbl1ejnf9ll2" target="_blank" rel="noopener noreferrer">
+                View Project
+              </Link>
+            </Button>
+          </BentoGridItem>
+
+          <BentoGridItem
+            header={
+              <div className="relative w-full h-full min-h-[200px] rounded-lg overflow-hidden">
+                <Image
+                  src="/project3.png"
+                  alt="Project 3"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            }
+            className="md:col-span-1"
+          >
+            <Button asChild className="w-full">
+              <Link href="https://canva.link/b4xtxbyr1b1dcxh" target="_blank" rel="noopener noreferrer">
+                View Project
+              </Link>
+            </Button>
+          </BentoGridItem>
+        </BentoGrid>
+      </section>
     </main>
   )
 }
